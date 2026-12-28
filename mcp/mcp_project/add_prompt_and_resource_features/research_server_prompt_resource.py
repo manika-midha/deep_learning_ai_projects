@@ -230,4 +230,11 @@ if __name__ == "__main__":
     A server using the stdio transport is launched as a subprocess by the MCP client. On the other hand, a remote server is an 
     independent processes running separately from the client and needs to be already running before the MCP client connects to it.
     """
-    mcp.run(transport='streamable-http')
+    #mcp.run(transport='streamable-http')
+
+    # added to deploy the app on Render 
+    mcp.run(
+        transport='streamable-http',
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", "8000")),
+        )
