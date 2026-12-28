@@ -1,0 +1,34 @@
+DeepLearning.AI Exploration & ArXiv Paper Summary
+================================================
+
+1. Source & Selected Term
+------------------------
+- Source URL: https://www.deeplearning.ai/
+- Selected Term: "AI agents"
+- Context from DeepLearning.AI: The site highlights "AI Engineering, for Everyone" and emphasizes learning to "build functional AI systems including agents, apps, and LLM-powered features," alongside Andrew Ng's note that "AI is bringing on a new wave of jobs."
+
+2. ArXiv Papers Found Around "AI agents" (2 results)
+----------------------------------------------------
+
+Paper 1: Faith in AI can narrow the futures individuals consider
+- arXiv ID: 2603.28944v2
+- Authors: Aoi Naito, Hirokazu Shirado
+- Published: 2026-03-30
+- PDF URL: https://arxiv.org/pdf/2603.28944v2
+- Summary:
+  Using a behavioral implementation of Newcomb's paradox across 1,305 participants, the authors investigate how AI predictions influence human reasoning and decision-making. Over 40% of participants treated AI as a predictive authority regarding their own behavior, which increased the odds of forgoing a guaranteed reward by 3.39x (95% CI: 2.45-4.70) and reduced earnings by 10.7%-42.9%. Notably, this effect persisted across different AI presentations and contexts even when predictions repeatedly failed, demonstrating that perceived AI predictive authority can narrow the futures people consider.
+
+Paper 2: AI Exposure and the Changing Responsibilities in Job Postings
+- arXiv ID: 2611.09870v1
+- Authors: Dora Zhao, Lin Ai, Pranav Khadpe, Siddharth Suri, Scott Counts
+- Published: 2026-11-06
+- PDF URL: https://arxiv.org/pdf/2611.09870v1
+- Summary:
+  Analyzing 50,000 job advertisements from 33 firms (2023-2025) mapped onto O*NET's Intermediate Work Activities (IWAs) and measured against AI exposure (from Copilot and Claude usage), the authors examine how workplace demand is shifting. While explicit mentions of AI in job postings rose by 66%, highly AI-exposed work activities showed only a mild decline in advertised prevalence. Instead, AI-exposed responsibilities increasingly became paired with explicit AI-related requirements, indicating that employers are seeking workers who can perform those responsibilities alongside AI rather than simply eliminating the roles.
+
+3. Key Takeaways & Synthesis
+----------------------------
+- DeepLearning.AI frames AI engineering around practical skills—building agents, apps, and LLM-powered features—to prepare developers for a changing job market.
+- Empirical research on AI adoption reinforces both the human-factors and workforce sides of this shift:
+  1. Human-AI Interaction (Paper 1): As AI systems and agents become more integrated into decision-making, designers must account for over-reliance and perceived predictive authority, which can distort human reasoning even when AI predictions are flawed.
+  2. Workforce Evolution (Paper 2): Real-world job posting data aligns with DeepLearning.AI's core premise—rather than wholesale replacement of AI-exposed tasks, employers are increasingly demanding workers who can execute those responsibilities using AI tools.

@@ -1,0 +1,105 @@
+================================================================================
+              MODEL CONTEXT PROTOCOL (MCP) ARCHITECTURE SUMMARY DIAGRAM
+                   (Source: mcp_summary.md | Protocol: 2026-07-28)
+================================================================================
+
+1. SCOPE OF MCP
++------------------------------------------------------------------------------+
+|  - MCP Specification  : Requirements for clients and servers                 |
+|  - MCP SDKs           : Language-specific protocol implementations             |
+|  - MCP Dev Tools      : Development & debugging tools (e.g., MCP Inspector)    |
+|  - Reference Servers  : Official example MCP server implementations          |
+|  Note: Focuses ONLY on context exchange (not how apps use LLMs/context).     |
++------------------------------------------------------------------------------+
+
+
+2. PARTICIPANTS & TOPOLOGY
++------------------------------------------------------------------------------+
+|  MCP HOST (AI Application, e.g., Claude Desktop, Claude Code, VS Code)       |
+|  Coordinates and manages one or more MCP Clients (1 Client per Server conn)  |
+|                                                                              |
+|   +-----------------+    +-----------------+    +-----------------+          |
+|   |  MCP Client 1   |    |  MCP Client 2   |    |  MCP Client 3   |          |
+|   +--------+--------+    +--------+--------+    +--------+--------+          |
++------------|----------------------|----------------------|-------------------+
+             |                      |                      |
+             | Dedicated            | Dedicated            | Dedicated
+             | STDIO                | STDIO                | Streamable HTTP
+             | (Local, 1:1)         | (Local, 1:1)         | (Remote, 1:Many)
+             v                      v                      v
+   +-------------------+  +-------------------+  +-------------------+
+   |  MCP Server A     |  |  MCP Server B     |  |  MCP Server C     |
+   |  (Local)          |  |  (Local)          |  |  (Remote)         |
+   |  e.g. Filesystem  |  |  e.g. Database    |  |  e.g. Sentry      |
+   +-------------------+  +-------------------+  +-------------------+
+                            (Also serves other remote MCP Clients <--)
+
+
+3. TWO-LAYER ARCHITECTURE
++------------------------------------------------------------------------------+
+| OUTER: TRANSPORT LAYER (Connection, Message Framing, Authentication)         |
+|  +-----------------------------------+  +---------------------------------+  |
+|  | Stdio Transport                   |  | Streamable HTTP Transport       |  |
+|  | - Local process stdin/stdout      |  | - HTTP POST (client -> server)  |  |
+|  | - No network overhead             |  | - Optional SSE for streaming    |  |
+|  +-----------------------------------+  | - Auth: Bearer/API keys/OAuth   |  |
+|                                         +---------------------------------+  |
+|  +------------------------------------------------------------------------+  |
+|  | INNER: DATA LAYER (JSON-RPC 2.0 Schema, Semantics & Stateless Exchange)|  |
+|  |                                                                        |  |
+|  |  Stateless Design: Every request carries `_meta` with:                 |  |
+|  |   - io.modelcontextprotocol/protocolVersion                            |  |
+|  |   - io.modelcontextprotocol/clientCapabilities                         |  |
+|  |   - io.modelcontextprotocol/clientInfo                                 |  |
+|  |                                                                        |  |
+|  |  +-----------------------------+   +--------------------------------+  |  |
+|  |  | SERVER PRIMITIVES           |   | CLIENT PRIMITIVES              |  |  |
+|  |  | * Tools                     |   | * Elicitation                  |  |  |
+|  |  |   - Actions / Functions     |   |   - Request user input/confirm |  |  |
+|  |  |   - tools/list, tools/call  |   |   - elicitation/create         |  |  |
+|  |  | * Resources                 |   |   - Multi Round-Trip Requests  |  |  |
+|  |  |   - Context data sources    |   +--------------------------------+  |  |
+|  |  |   - resources/list, /read   |   +--------------------------------+  |  |
+|  |  | * Prompts                   |   | UTILITIES & EXTENSIONS         |  |  |
+|  |  |   - Reusable LLM templates  |   | * Discovery (server/discover)  |  |  |
+|  |  |   - prompts/list, /get      |   | * Opt-in Notifications         |  |  |
+|  |  +-----------------------------+   | * Progress & Caching (ttlMs)   |  |  |
+|  |                                    | * Optional Tasks Extension     |  |  |
+|  |  Deprecated (2026-07-28):          +--------------------------------+  |  |
+|  |   x Roots      -> Pass via tool params, resource URIs, or config       |  |
+|  |   x Sampling   -> Integrate directly with LLM provider APIs            |  |
+|  |   x Logging    -> Log to stderr (stdio) or use OpenTelemetry           |  |
+|  +------------------------------------------------------------------------+  |
++------------------------------------------------------------------------------+
+
+
+4. DATA LAYER INTERACTION FLOW (STEP-BY-STEP EXAMPLE)
++--------------+                                              +--------------+
+|  MCP Client  |                                              |  MCP Server  |
++------+-------+                                              +------+-------+
+       |                                                             |
+       | 1. DISCOVERY (Optional, cacheable via ttlMs/cacheScope)     |
+       |--- server/discover (_meta: version, info, capabilities) --->|
+       |<-- supportedVersions, capabilities (tools.listChanged) -----|
+       |                                                             |
+       | 2. PRIMITIVE DISCOVERY                                      |
+       |--- tools/list (_meta: version, info, capabilities) -------->|
+       |<-- tools[] (name, title, description, inputSchema, ttlMs) --|
+       |    (Client registers tools into LLM's available registry)   |
+       |                                                             |
+       | 3. PRIMITIVE EXECUTION                                      |
+       |--- tools/call (name: "weather_current", arguments, _meta)-->|
+       |<-- content[] (text/image/audio/resource) / structuredContent|
+       |    (Client feeds tool result back into LLM conversation)    |
+       |                                                             |
+       | 4. REAL-TIME NOTIFICATIONS (Opt-in Long-Lived Stream)       |
+       |--- subscriptions/listen (id: 4, toolsListChanged: true) --->|
+       |<-- notifications/subscriptions/acknowledged (subId: 4) -----|
+       |                        ...                                  |
+       |                [Server tools change]                        |
+       |<-- notifications/tools/list_changed (subId: 4, no id) ------|
+       |--- tools/list (refresh tool registry) --------------------->|
+       |<-- updated tools[] -----------------------------------------|
+       |                                                             |
+       v                                                             v
+================================================================================

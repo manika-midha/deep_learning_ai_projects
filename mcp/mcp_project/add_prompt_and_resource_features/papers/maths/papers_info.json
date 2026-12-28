@@ -1,0 +1,31 @@
+{
+  "2007.08886v1": {
+    "title": "Art Speaks Maths, Maths Speaks Art",
+    "authors": [
+      "Ninetta Leone",
+      "Simone Parisotto",
+      "Kasia Targonska-Hadzibabic",
+      "Spike Bucklow",
+      "Alessandro Launaro",
+      "Suzanne Reynolds",
+      "Carola-Bibiane Sch\u00f6nlieb"
+    ],
+    "summary": "Our interdisciplinary team Mathematics for Applications in Cultural Heritage (MACH) aims to use mathematical research for the benefit of the arts and humanities. Our ultimate goal is to create user-friendly software toolkits for artists, art conservators and archaeologists. In order for their underlying mathematical engines and functionality to be optimised for the needs of the end users, we pursue an iterative approach based on a continuous communication between the mathematicians and the cultural-heritage members of our team. Our paper illustrates how maths can speak art, but only if first art speaks maths.",
+    "pdf_url": "https://arxiv.org/pdf/2007.08886v1",
+    "published": "2020-07-17"
+  },
+  "1404.1034v2": {
+    "title": "Short-Range Structure and Phonon Assignment of the Brownmillerite-Type Oxide Ba$_{2}$In$_{2}$O$_{5}$ and its Hydrated Proton-Conducting Form BaInO$_{3}$H",
+    "authors": [
+      "Johan Bielecki",
+      "Stewart F. Parker",
+      "Dharshani Ekanayake",
+      "Seikh M. H. Rahman",
+      "Lars B\u00f6rjesson",
+      "Maths Karlsson"
+    ],
+    "summary": "The vibrational spectra and short-range structure of the brownmillerite-type oxide Ba$_{2}$In$_{2}$O$_{5}$ and its hydrated form BaInO$_{3}$H, are investigated by means of Raman, infrared, and inelastic neutron scattering spectroscopies together with density functional theory calculations. For Ba$_{2}$In$_{2}$O$_{5}$, which may be described as an oxygen deficient perovskite structure with alternating layers of InO$_{6}$ octahedra and InO$_{4}$ tetrahedra, the results affirm a short-range structure of $Icmm$ symmetry, which is characterized by random orientation of successive layers of InO$_{4}$ tetrahedra. For the hydrated, proton conducting, form, BaInO$_{3}$H, the results suggest that the short-range structure is more complicated than the $P4/mbm$ symmetry that has been proposed previously on the basis of neutron diffraction, but rather suggest a proton configuration close to the lowest energy structure predicted by Martinez et al. [J.-R. Martinez, C. E. Moen, S. Stoelen, N. L. Allan, J. of Solid State Chem. 180, 3388, (2007)]. An intense Raman active vibration at 150 cm$^{-1}$ is identified as a unique fingerprint of this proton configuration.",
+    "pdf_url": "https://arxiv.org/pdf/1404.1034v2",
+    "published": "2014-04-03"
+  }
+}
